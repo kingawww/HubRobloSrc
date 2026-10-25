@@ -1,6 +1,6 @@
 -- { Look at you, all curious! Good kid! }
 
--- Startup notifications: Cold Monster SKID V1.3
+-- Startup notifications: Cold Monster SKID V1.4
 local StarterGui = game:GetService("StarterGui")
 
 local function sendStartupNotification(text)
@@ -8,7 +8,7 @@ local function sendStartupNotification(text)
     for attempt = 1, 10 do
         local success = pcall(function()
             StarterGui:SetCore("SendNotification", {
-                Title = "Cold Monster Skid V1.3",
+                Title = "Cold Monster Skid V1.4",
                 Text = text,
                 Icon = "rbxthumb://type=Asset&id=113884779101872&w=420&h=420",
                 Duration = 3.5
@@ -29,7 +29,7 @@ task.spawn(function()
     sendStartupNotification("made by IDioTKing")
 end)
 
--- Cold Monster SKID v1.3 was made by IDioTKing
+-- Cold Monster SKID v1.4 was made by IDioTKing
 
 -- Instances:
 
@@ -83,7 +83,7 @@ fmselected.Volume = 1.1
 local tabselected = Instance.new('Sound', main)
 tabselected.SoundId = 'rbxassetid://6228296129'
 tabselected.Volume = 0.7
--- v1.3↓
+-- v1.4↓
 local Universal = "Universal"
 local FE_R6 = "FE R6"
 local FE_R15 = "FE R15"
@@ -156,7 +156,7 @@ for _,obj in ipairs(Objects) do
 	stroke.Parent = obj
 	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 	stroke.Color = Color3.fromRGB(0,0,0)
-	stroke.Thickness = 0.5
+	stroke.Thickness = 1.5
 	stroke.Transparency = 0.4
 end
 
@@ -318,7 +318,7 @@ TITLE.BorderColor3 = Color3.fromRGB(0, 0, 0)
 TITLE.Position = UDim2.new(0, 0, 0.0370370373, 0)
 TITLE.Size = UDim2.new(0, 100, 0, 40)
 TITLE.Font = SelectedFont
-TITLE.Text = "COLD MONSTER SKID V1.3"
+TITLE.Text = "COLD MONSTER SKID V1.4"
 TITLE.TextColor3 = Color3.fromRGB(255, 255, 255)
 TITLE.TextSize = 20.000
 
@@ -505,7 +505,7 @@ TextLabel_6.Position = UDim2.new(0, 0, 0.3, 0)
 TextLabel_6.Size = UDim2.new(0, 359, 0, 0)
 TextLabel_6.AutomaticSize = Enum.AutomaticSize.Y
 TextLabel_6.Font = SelectedFont
-TextLabel_6.Text = "｛Update log｝\nV1.0\n- Started Cold Monster SKID!\nV1.1\n- Added Click animation & Outline on menu\nV1.2\n- ”Rochips Panel” was RIP!\n- Fix OnOff from bottom-left to top-right\nV1.3\n- Added Many Script and Click Sound!\n- [NEW] Font Changer in Extras!\n- [NEW] Category Changer in Scripts!\n- [NEW] Startup Notification!"
+TextLabel_6.Text = "｛Update log｝\nV1.0\n- Started Cold Monster SKID!\nV1.1\n- Added Click animation & Outline on menu\nV1.2\n- ”Rochips Panel” was RIP!\n- Fix OnOff from bottom-left to top-right\nV1.3\n- Added Many Script and Click Sound!\n- [NEW] Font Changer in Extras!\n- [NEW] Category Changer in Scripts!\n- [NEW] Startup Notification!\nV1.4\n- Changed Rainbow Outline!"
 TextLabel_6.TextColor3 = Color3.fromRGB(255, 255, 255)
 TextLabel_6.TextSize = 22.000
 
@@ -922,3 +922,59 @@ UIS.InputChanged:Connect(function(input)
 		)
 	end
 end)
+
+
+-- 🌈 Flowing Rainbow UIStroke Animation
+-- Cold Monster SKID V1.4
+-- Apply to main, TopBar, SideBar and all script buttons
+local TweenService = game:GetService("TweenService")
+local RainbowObjects = {main, TopBar, SideBar}
+for _, button in ipairs(FMs) do
+    table.insert(RainbowObjects, button)
+end
+
+-- Seamless rainbow gradient
+local RainbowColors = ColorSequence.new({
+    ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 0, 0)),
+    ColorSequenceKeypoint.new(0.17, Color3.fromRGB(255, 255, 0)),
+    ColorSequenceKeypoint.new(0.33, Color3.fromRGB(0, 255, 0)),
+    ColorSequenceKeypoint.new(0.50, Color3.fromRGB(0, 255, 255)),
+    ColorSequenceKeypoint.new(0.67, Color3.fromRGB(0, 0, 255)),
+    ColorSequenceKeypoint.new(0.83, Color3.fromRGB(255, 0, 255)),
+    ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 0, 0))
+})
+
+for _, obj in ipairs(RainbowObjects) do
+    if obj and obj.Parent then
+        local stroke = obj:FindFirstChildOfClass("UIStroke")
+        if stroke then
+            -- Preserve the existing outline thickness
+            stroke.Color = Color3.fromRGB(255, 255, 255)
+            local gradient = stroke:FindFirstChild("RainbowFlow")
+            if not gradient then
+                gradient = Instance.new("UIGradient")
+                gradient.Name = "RainbowFlow"
+                gradient.Parent = stroke
+            end
+            gradient.Color = RainbowColors
+            gradient.Rotation = 0
+            gradient.Offset = Vector2.new(-1, 0)
+
+            -- Move the rainbow continuously
+            local tween = TweenService:Create(
+                gradient,
+                TweenInfo.new(
+                    2, -- Normal speed: one sweep takes 3 seconds
+                    Enum.EasingStyle.Linear,
+                    Enum.EasingDirection.InOut,
+                    -1,
+                    false
+                ),
+                {
+                    Offset = Vector2.new(1, 0)
+                }
+            )
+            tween:Play()
+        end
+    end
+end
