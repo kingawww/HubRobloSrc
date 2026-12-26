@@ -142,7 +142,10 @@ local FMData = {
     [49] = {"Multi Fling", "https://raw.githubusercontent.com/RovlixTinProject/NeverX/refs/heads/main/mfr.lua"},
     [50] = {"Caducus", FE_R6, "https://raw.githubusercontent.com/ian49972/SCRIPTS/refs/heads/main/CADUCUS%20(FIXED)"},
     [51] = {"Epik Dancezz GUI", FE_R6, "https://raw.githubusercontent.com/kingawww/HubRobloSrc/refs/heads/main/EpikR6DancezzGUI"},
-    [52] = {"Avatar Copier lyraEz", "https://api.lyraez.lol/loader"}
+    [52] = {"Avatar Copier lyraEz", "https://api.lyraez.lol/loader"},
+    [53] = {"Zelan AimBot", "https://pastebin.com/raw/CgMpTuNG"},
+    [54] = {"Sonic X Super", FE_R15, "https://raw.githubusercontent.com/Azizanzz0/FE-R15-Sonic-X-Super/refs/heads/main/Protected%20SonicXSuper.txt"},
+    [55] = {"Sonic EXE", FE_R15, "https://pastefy.app/XCtZsGhP/raw"}
 }
 
 local FMs = {} -- FMs = FunctionMethods
@@ -604,7 +607,7 @@ CategorySpinner.MouseButton1Click:Connect(function()
 end)
 
 -- Create FM buttons with legacy and category-aware data support
-for i = 1, 52 do
+for i = 1, 55 do
     local FM = Instance.new("TextButton")
     local Data = FMData[i]
     local category, scriptUrl
